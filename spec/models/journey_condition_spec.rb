@@ -49,7 +49,7 @@ describe OneSignal::JourneyCondition do
   describe 'test attribute "action"' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["received", "clicked", "opened"])
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["received", "clicked", "opened", "sent", "failed", "unsubscribed", "reported_as_spam", "hard_bounced", "suppressed", "replied", "not_received", "not_clicked", "not_opened"])
       # validator.allowable_values.each do |value|
       #   expect { instance.action = value }.not_to raise_error
       # end
