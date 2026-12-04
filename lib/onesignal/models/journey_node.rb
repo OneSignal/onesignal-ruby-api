@@ -255,6 +255,10 @@ module OneSignal
         invalid_properties.push('invalid value for "duration_seconds", must be greater than or equal to 60.')
       end
 
+      if !@user_ttl_seconds.nil? && @user_ttl_seconds > 2147483647
+        invalid_properties.push('invalid value for "user_ttl_seconds", must be smaller than or equal to 2147483647.')
+      end
+
       if !@user_ttl_seconds.nil? && @user_ttl_seconds < 1
         invalid_properties.push('invalid value for "user_ttl_seconds", must be greater than or equal to 1.')
       end
@@ -272,6 +276,7 @@ module OneSignal
       return false if !@duration_seconds.nil? && @duration_seconds < 60
       relative_to_validator = EnumAttributeValidator.new('String', ["schedule_in_timezone", "last_active_time"])
       return false unless relative_to_validator.valid?(@relative_to)
+      return false if !@user_ttl_seconds.nil? && @user_ttl_seconds > 2147483647
       return false if !@user_ttl_seconds.nil? && @user_ttl_seconds < 1
       true
     end
@@ -313,6 +318,10 @@ module OneSignal
     # Custom attribute writer method with validation
     # @param [Object] user_ttl_seconds Value to be assigned
     def user_ttl_seconds=(user_ttl_seconds)
+      if !user_ttl_seconds.nil? && user_ttl_seconds > 2147483647
+        fail ArgumentError, 'invalid value for "user_ttl_seconds", must be smaller than or equal to 2147483647.'
+      end
+
       if !user_ttl_seconds.nil? && user_ttl_seconds < 1
         fail ArgumentError, 'invalid value for "user_ttl_seconds", must be greater than or equal to 1.'
       end
