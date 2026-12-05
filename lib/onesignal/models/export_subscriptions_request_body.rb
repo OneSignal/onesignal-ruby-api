@@ -14,21 +14,29 @@ require 'time'
 
 module OneSignal
   class ExportSubscriptionsRequestBody
-    # Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256.
+    # Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id.
     attr_accessor :extra_fields
 
     # Export all devices with a last_active timestamp greater than this time.  Unixtime in seconds.
     attr_accessor :last_active_since
 
-    # Export all devices belonging to the segment.
+    # The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id.
     attr_accessor :segment_name
+
+    # The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.
+    attr_accessor :segment_id
+
+    # Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+    attr_accessor :include_unsubscribed
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'extra_fields' => :'extra_fields',
         :'last_active_since' => :'last_active_since',
-        :'segment_name' => :'segment_name'
+        :'segment_name' => :'segment_name',
+        :'segment_id' => :'segment_id',
+        :'include_unsubscribed' => :'include_unsubscribed'
       }
     end
 
@@ -42,13 +50,16 @@ module OneSignal
       {
         :'extra_fields' => :'Array<String>',
         :'last_active_since' => :'String',
-        :'segment_name' => :'String'
+        :'segment_name' => :'String',
+        :'segment_id' => :'String',
+        :'include_unsubscribed' => :'Boolean'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'include_unsubscribed'
       ])
     end
 
@@ -80,6 +91,14 @@ module OneSignal
       if attributes.key?(:'segment_name')
         self.segment_name = attributes[:'segment_name']
       end
+
+      if attributes.key?(:'segment_id')
+        self.segment_id = attributes[:'segment_id']
+      end
+
+      if attributes.key?(:'include_unsubscribed')
+        self.include_unsubscribed = attributes[:'include_unsubscribed']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -102,7 +121,9 @@ module OneSignal
       self.class == o.class &&
           extra_fields == o.extra_fields &&
           last_active_since == o.last_active_since &&
-          segment_name == o.segment_name
+          segment_name == o.segment_name &&
+          segment_id == o.segment_id &&
+          include_unsubscribed == o.include_unsubscribed
     end
 
     # @see the `==` method
@@ -114,7 +135,7 @@ module OneSignal
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [extra_fields, last_active_since, segment_name].hash
+      [extra_fields, last_active_since, segment_name, segment_id, include_unsubscribed].hash
     end
 
     # Builds the object from hash

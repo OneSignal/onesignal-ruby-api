@@ -14,13 +14,17 @@ require 'time'
 
 module OneSignal
   class JourneyEarlyExitRulesOnSegment
-    # Exit when the user enters any of these segments.
+    # The user exits the Journey when they belong to any included segment and no excluded segments.
     attr_accessor :included_segment_ids
+
+    # If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.
+    attr_accessor :excluded_segment_ids
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'included_segment_ids' => :'included_segment_ids'
+        :'included_segment_ids' => :'included_segment_ids',
+        :'excluded_segment_ids' => :'excluded_segment_ids'
       }
     end
 
@@ -32,7 +36,8 @@ module OneSignal
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'included_segment_ids' => :'Array<String>'
+        :'included_segment_ids' => :'Array<String>',
+        :'excluded_segment_ids' => :'Array<String>'
       }
     end
 
@@ -62,6 +67,12 @@ module OneSignal
           self.included_segment_ids = value
         end
       end
+
+      if attributes.key?(:'excluded_segment_ids')
+        if (value = attributes[:'excluded_segment_ids']).is_a?(Array)
+          self.excluded_segment_ids = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -82,7 +93,8 @@ module OneSignal
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          included_segment_ids == o.included_segment_ids
+          included_segment_ids == o.included_segment_ids &&
+          excluded_segment_ids == o.excluded_segment_ids
     end
 
     # @see the `==` method
@@ -94,7 +106,7 @@ module OneSignal
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [included_segment_ids].hash
+      [included_segment_ids, excluded_segment_ids].hash
     end
 
     # Builds the object from hash
