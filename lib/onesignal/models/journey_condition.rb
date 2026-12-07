@@ -24,7 +24,7 @@ module OneSignal
     # segment_membership conditions: Segment UUIDs the user must not belong to.
     attr_accessor :excluded_segment_ids
 
-    # on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node's channel.
+    # on_notification_action conditions: the notification action to branch on. The sending node's channel must support it. New or changed conditions can't use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
     attr_accessor :action
 
     # on_notification_action conditions: id of the sending node this action refers to. Returned on reads; accepted on write.
@@ -39,7 +39,7 @@ module OneSignal
     # Event attribute matchers, as a list of condition groups. Send a single group whose conditions are AND'd together. More than one group is rejected.
     attr_accessor :attributes
 
-    # event_trigger conditions: match incoming event properties against the journey's entry event. Only valid on event-triggered journeys.
+    # event_trigger conditions: match incoming event properties against the journey's entry event. Only valid on event-triggered journeys. Each item must have entry_event_key and incoming_event_key, and both values must be non-empty strings.
     attr_accessor :entry_event_match_attributes
 
     class EnumAttributeValidator
@@ -183,7 +183,7 @@ module OneSignal
       return false if @kind.nil?
       kind_validator = EnumAttributeValidator.new('String', ["segment_membership", "on_notification_action", "event_trigger"])
       return false unless kind_validator.valid?(@kind)
-      action_validator = EnumAttributeValidator.new('String', ["received", "clicked", "opened"])
+      action_validator = EnumAttributeValidator.new('String', ["received", "clicked", "opened", "sent", "failed", "unsubscribed", "reported_as_spam", "hard_bounced", "suppressed", "replied", "not_received", "not_clicked", "not_opened"])
       return false unless action_validator.valid?(@action)
       true
     end
@@ -201,7 +201,7 @@ module OneSignal
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] action Object to be assigned
     def action=(action)
-      validator = EnumAttributeValidator.new('String', ["received", "clicked", "opened"])
+      validator = EnumAttributeValidator.new('String', ["received", "clicked", "opened", "sent", "failed", "unsubscribed", "reported_as_spam", "hard_bounced", "suppressed", "replied", "not_received", "not_clicked", "not_opened"])
       unless validator.valid?(action)
         fail ArgumentError, "invalid value for \"action\", must be one of #{validator.allowable_values}."
       end

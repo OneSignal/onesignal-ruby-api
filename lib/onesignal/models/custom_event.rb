@@ -14,7 +14,7 @@ require 'time'
 
 module OneSignal
   class CustomEvent
-    # The identifier or name of the event. Maximum 128 characters.
+    # The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
     attr_accessor :name
 
     # The external ID of the user targeted for the event. Either the user's External ID or OneSignal ID is required.

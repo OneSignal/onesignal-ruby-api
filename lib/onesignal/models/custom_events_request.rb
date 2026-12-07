@@ -14,6 +14,7 @@ require 'time'
 
 module OneSignal
   class CustomEventsRequest
+    # Array of event objects to be recorded. Maximum size of each event's properties is under 2 KB. Maximum size of request is 1 MB.
     attr_accessor :events
 
     # Attribute mapping from ruby-style variable name to JSON key.
