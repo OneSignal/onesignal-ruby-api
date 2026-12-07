@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **key** | **String** | Event attribute key. |  |
-| **operator** | **String** | Comparison operator. |  |
+| **operator** | **String** | Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them. |  |
 | **value** | **String** | Value to compare against. Not required for exists and not_exists. | [optional] |
 
 ## Example

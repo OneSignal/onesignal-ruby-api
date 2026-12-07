@@ -17,7 +17,7 @@ module OneSignal
     # Event attribute key.
     attr_accessor :key
 
-    # Comparison operator.
+    # Comparison operator. New or changed conditions can't use before or after. Older Journeys may still store and return them.
     attr_accessor :operator
 
     # Value to compare against. Not required for exists and not_exists.
