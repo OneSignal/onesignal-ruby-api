@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.21.0](https://github.com/OneSignal/onesignal-ruby-api/compare/v5.20.0...v5.21.0) (2026-12-08)
+
+### Features
+
+* add v5.20.1 package updates ([b59e3f3](https://github.com/OneSignal/onesignal-ruby-api/commit/b59e3f314494b7ad9606a3bba94c7a7ea5241fff))
+
+### Bug Fixes
+
+* add v5.20.1 package updates ([#148](https://github.com/OneSignal/onesignal-ruby-api/issues/148)) ([83da383](https://github.com/OneSignal/onesignal-ruby-api/commit/83da38328309744c11709a35d7b9443ecbdf8821)), closes [OneSignal/api-client-libraries#496](https://github.com/OneSignal/api-client-libraries/issues/496)
+
 ## [5.20.0](https://github.com/OneSignal/onesignal-ruby-api/compare/v5.19.0...v5.20.0) (2026-12-07)
 
 ### Features
