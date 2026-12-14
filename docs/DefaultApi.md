@@ -11,6 +11,7 @@ All URIs are relative to *https://api.onesignal.com*
 | [**create_api_key**](DefaultApi.md#create_api_key) | **POST** /apps/{app_id}/auth/tokens | Create API key |
 | [**create_app**](DefaultApi.md#create_app) | **POST** /apps | Create an app |
 | [**create_custom_events**](DefaultApi.md#create_custom_events) | **POST** /apps/{app_id}/custom_events | Create custom events |
+| [**create_in_app_message**](DefaultApi.md#create_in_app_message) | **POST** /apps/{app_id}/in_app_messages | Create in-app message |
 | [**create_journey**](DefaultApi.md#create_journey) | **POST** /apps/{app_id}/journeys | Create journey |
 | [**create_notification**](DefaultApi.md#create_notification) | **POST** /notifications | Create notification |
 | [**create_segment**](DefaultApi.md#create_segment) | **POST** /apps/{app_id}/segments | Create Segment |
@@ -19,6 +20,7 @@ All URIs are relative to *https://api.onesignal.com*
 | [**create_user**](DefaultApi.md#create_user) | **POST** /apps/{app_id}/users |  |
 | [**delete_alias**](DefaultApi.md#delete_alias) | **DELETE** /apps/{app_id}/users/by/{alias_label}/{alias_id}/identity/{alias_label_to_delete} |  |
 | [**delete_api_key**](DefaultApi.md#delete_api_key) | **DELETE** /apps/{app_id}/auth/tokens/{token_id} | Delete API key |
+| [**delete_in_app_message**](DefaultApi.md#delete_in_app_message) | **DELETE** /apps/{app_id}/in_app_messages/{in_app_message_id} | Delete in-app message |
 | [**delete_journey**](DefaultApi.md#delete_journey) | **DELETE** /apps/{app_id}/journeys/{journey_id} | Delete journey |
 | [**delete_segment**](DefaultApi.md#delete_segment) | **DELETE** /apps/{app_id}/segments/{segment_id} | Delete Segment |
 | [**delete_subscription**](DefaultApi.md#delete_subscription) | **DELETE** /apps/{app_id}/subscriptions/{subscription_id} |  |
@@ -44,12 +46,14 @@ All URIs are relative to *https://api.onesignal.com*
 | [**get_segments**](DefaultApi.md#get_segments) | **GET** /apps/{app_id}/segments | Get Segments |
 | [**get_user**](DefaultApi.md#get_user) | **GET** /apps/{app_id}/users/by/{alias_label}/{alias_id} |  |
 | [**list_audit_logs**](DefaultApi.md#list_audit_logs) | **GET** /organizations/{organization_id}/audit_logs | List audit logs |
+| [**pause_or_resume_in_app_message**](DefaultApi.md#pause_or_resume_in_app_message) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled | Pause or resume in-app message |
 | [**rotate_api_key**](DefaultApi.md#rotate_api_key) | **POST** /apps/{app_id}/auth/tokens/{token_id}/rotate | Rotate API key |
 | [**start_live_activity**](DefaultApi.md#start_live_activity) | **POST** /apps/{app_id}/activities/activity/{activity_type} | Start Live Activity |
 | [**transfer_subscription**](DefaultApi.md#transfer_subscription) | **PATCH** /apps/{app_id}/subscriptions/{subscription_id}/owner |  |
 | [**unsubscribe_email_with_token**](DefaultApi.md#unsubscribe_email_with_token) | **POST** /apps/{app_id}/notifications/{notification_id}/unsubscribe | Unsubscribe with token |
 | [**update_api_key**](DefaultApi.md#update_api_key) | **PATCH** /apps/{app_id}/auth/tokens/{token_id} | Update API key |
 | [**update_app**](DefaultApi.md#update_app) | **PUT** /apps/{app_id} | Update an app |
+| [**update_in_app_message**](DefaultApi.md#update_in_app_message) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id} | Update in-app message |
 | [**update_journey**](DefaultApi.md#update_journey) | **PATCH** /apps/{app_id}/journeys/{journey_id} | Update journey |
 | [**update_journey_node**](DefaultApi.md#update_journey_node) | **PATCH** /apps/{app_id}/journeys/{journey_id}/nodes/{node_id} | Update journey node |
 | [**update_live_activity**](DefaultApi.md#update_live_activity) | **POST** /apps/{app_id}/live_activities/{activity_id}/notifications | Update a Live Activity via Push |
@@ -59,6 +63,9 @@ All URIs are relative to *https://api.onesignal.com*
 | [**update_template**](DefaultApi.md#update_template) | **PATCH** /templates/{template_id} | Update template |
 | [**update_user**](DefaultApi.md#update_user) | **PATCH** /apps/{app_id}/users/by/{alias_label}/{alias_id} |  |
 | [**view_api_keys**](DefaultApi.md#view_api_keys) | **GET** /apps/{app_id}/auth/tokens | View API keys |
+| [**view_in_app_message**](DefaultApi.md#view_in_app_message) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id} | View in-app message |
+| [**view_in_app_message_stats**](DefaultApi.md#view_in_app_message_stats) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id}/stats | View in-app message stats |
+| [**view_in_app_messages**](DefaultApi.md#view_in_app_messages) | **GET** /apps/{app_id}/in_app_messages | View in-app messages |
 | [**view_journey**](DefaultApi.md#view_journey) | **GET** /apps/{app_id}/journeys/{journey_id} | View journey |
 | [**view_journey_stats**](DefaultApi.md#view_journey_stats) | **GET** /apps/{app_id}/journeys/{journey_id}/stats | View journey stats |
 | [**view_journeys**](DefaultApi.md#view_journeys) | **GET** /apps/{app_id}/journeys | View journeys |
@@ -642,6 +649,84 @@ end
 ### Return type
 
 **Object**
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_in_app_message
+
+> <InAppMessageIdResponse> create_in_app_message(app_id, create_in_app_message_request)
+
+Create in-app message
+
+Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.
+
+### Examples
+
+```ruby
+require 'onesignal'
+# setup authorization
+OneSignal.configure do |config|
+  # Configure Bearer authorization: rest_api_key
+  config.rest_api_key = 'YOUR_REST_API_KEY'
+
+end
+
+api_instance = OneSignal::DefaultApi.new
+app_id = 'YOUR_APP_ID' # String | Your OneSignal App ID in UUID v4 format.
+create_in_app_message_request = OneSignal::CreateInAppMessageRequest.new({is_draft: false, in_app_message: OneSignal::CreateInAppMessageInput.new({name: 'YOUR_IN_APP_MESSAGE_NAME', display_duration: 37, html: 'YOUR_HTML'})}) # CreateInAppMessageRequest | 
+
+begin
+  # Create in-app message
+  result = api_instance.create_in_app_message(app_id, create_in_app_message_request)
+  p result
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->create_in_app_message: #{e}"
+  puts "Status Code: #{e.code}"
+  # `e.error_messages` flattens any error-envelope shape to an Array<String>;
+  # the raw body remains on `e.response_body`.
+  puts "Error Messages: #{e.error_messages}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+#### Using the create_in_app_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InAppMessageIdResponse>, Integer, Hash)> create_in_app_message_with_http_info(app_id, create_in_app_message_request)
+
+```ruby
+begin
+  # Create in-app message
+  data, status_code, headers = api_instance.create_in_app_message_with_http_info(app_id, create_in_app_message_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InAppMessageIdResponse>
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->create_in_app_message_with_http_info: #{e}"
+  puts "Status Code: #{e.code}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id** | **String** | Your OneSignal App ID in UUID v4 format. |  |
+| **create_in_app_message_request** | [**CreateInAppMessageRequest**](CreateInAppMessageRequest.md) |  |  |
+
+### Return type
+
+[**InAppMessageIdResponse**](InAppMessageIdResponse.md)
 
 ### Authorization
 
@@ -1346,6 +1431,84 @@ end
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_in_app_message
+
+> <InAppMessageDeleteResponse> delete_in_app_message(app_id, in_app_message_id)
+
+Delete in-app message
+
+Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+
+### Examples
+
+```ruby
+require 'onesignal'
+# setup authorization
+OneSignal.configure do |config|
+  # Configure Bearer authorization: rest_api_key
+  config.rest_api_key = 'YOUR_REST_API_KEY'
+
+end
+
+api_instance = OneSignal::DefaultApi.new
+app_id = 'YOUR_APP_ID' # String | Your OneSignal App ID in UUID v4 format.
+in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID' # String | UUID of the in-app message to delete.
+
+begin
+  # Delete in-app message
+  result = api_instance.delete_in_app_message(app_id, in_app_message_id)
+  p result
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->delete_in_app_message: #{e}"
+  puts "Status Code: #{e.code}"
+  # `e.error_messages` flattens any error-envelope shape to an Array<String>;
+  # the raw body remains on `e.response_body`.
+  puts "Error Messages: #{e.error_messages}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+#### Using the delete_in_app_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InAppMessageDeleteResponse>, Integer, Hash)> delete_in_app_message_with_http_info(app_id, in_app_message_id)
+
+```ruby
+begin
+  # Delete in-app message
+  data, status_code, headers = api_instance.delete_in_app_message_with_http_info(app_id, in_app_message_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InAppMessageDeleteResponse>
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->delete_in_app_message_with_http_info: #{e}"
+  puts "Status Code: #{e.code}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id** | **String** | Your OneSignal App ID in UUID v4 format. |  |
+| **in_app_message_id** | **String** | UUID of the in-app message to delete. |  |
+
+### Return type
+
+[**InAppMessageDeleteResponse**](InAppMessageDeleteResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
 
 ### HTTP request headers
 
@@ -3356,6 +3519,86 @@ end
 - **Accept**: application/json
 
 
+## pause_or_resume_in_app_message
+
+> <InAppMessageStatusResponse> pause_or_resume_in_app_message(app_id, in_app_message_id, set_in_app_message_enabled_request)
+
+Pause or resume in-app message
+
+Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+
+### Examples
+
+```ruby
+require 'onesignal'
+# setup authorization
+OneSignal.configure do |config|
+  # Configure Bearer authorization: rest_api_key
+  config.rest_api_key = 'YOUR_REST_API_KEY'
+
+end
+
+api_instance = OneSignal::DefaultApi.new
+app_id = 'YOUR_APP_ID' # String | Your OneSignal App ID in UUID v4 format.
+in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID' # String | UUID of the in-app message to pause or resume.
+set_in_app_message_enabled_request = OneSignal::SetInAppMessageEnabledRequest.new({enabled: false}) # SetInAppMessageEnabledRequest | 
+
+begin
+  # Pause or resume in-app message
+  result = api_instance.pause_or_resume_in_app_message(app_id, in_app_message_id, set_in_app_message_enabled_request)
+  p result
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->pause_or_resume_in_app_message: #{e}"
+  puts "Status Code: #{e.code}"
+  # `e.error_messages` flattens any error-envelope shape to an Array<String>;
+  # the raw body remains on `e.response_body`.
+  puts "Error Messages: #{e.error_messages}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+#### Using the pause_or_resume_in_app_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InAppMessageStatusResponse>, Integer, Hash)> pause_or_resume_in_app_message_with_http_info(app_id, in_app_message_id, set_in_app_message_enabled_request)
+
+```ruby
+begin
+  # Pause or resume in-app message
+  data, status_code, headers = api_instance.pause_or_resume_in_app_message_with_http_info(app_id, in_app_message_id, set_in_app_message_enabled_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InAppMessageStatusResponse>
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->pause_or_resume_in_app_message_with_http_info: #{e}"
+  puts "Status Code: #{e.code}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id** | **String** | Your OneSignal App ID in UUID v4 format. |  |
+| **in_app_message_id** | **String** | UUID of the in-app message to pause or resume. |  |
+| **set_in_app_message_enabled_request** | [**SetInAppMessageEnabledRequest**](SetInAppMessageEnabledRequest.md) |  |  |
+
+### Return type
+
+[**InAppMessageStatusResponse**](InAppMessageStatusResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## rotate_api_key
 
 > <CreateApiKeyResponse> rotate_api_key(app_id, token_id)
@@ -3825,6 +4068,86 @@ end
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_in_app_message
+
+> <InAppMessageIdResponse> update_in_app_message(app_id, in_app_message_id, update_in_app_message_request)
+
+Update in-app message
+
+Replace a custom HTML in-app message's definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+
+### Examples
+
+```ruby
+require 'onesignal'
+# setup authorization
+OneSignal.configure do |config|
+  # Configure Bearer authorization: rest_api_key
+  config.rest_api_key = 'YOUR_REST_API_KEY'
+
+end
+
+api_instance = OneSignal::DefaultApi.new
+app_id = 'YOUR_APP_ID' # String | Your OneSignal App ID in UUID v4 format.
+in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID' # String | UUID of the in-app message to update.
+update_in_app_message_request = OneSignal::UpdateInAppMessageRequest.new({is_draft: false, in_app_message: OneSignal::UpdateInAppMessageInput.new({name: 'YOUR_IN_APP_MESSAGE_NAME', display_duration: 37, html: 'YOUR_HTML', start_time: 'YOUR_START_TIME', end_time: 'YOUR_END_TIME', triggers: [OneSignal::InAppMessageTriggerSet.new({conditions: [OneSignal::InAppMessageTriggerCondition.new({kind: 'custom', operator: 'greater'})]})]})}) # UpdateInAppMessageRequest | 
+
+begin
+  # Update in-app message
+  result = api_instance.update_in_app_message(app_id, in_app_message_id, update_in_app_message_request)
+  p result
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->update_in_app_message: #{e}"
+  puts "Status Code: #{e.code}"
+  # `e.error_messages` flattens any error-envelope shape to an Array<String>;
+  # the raw body remains on `e.response_body`.
+  puts "Error Messages: #{e.error_messages}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+#### Using the update_in_app_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InAppMessageIdResponse>, Integer, Hash)> update_in_app_message_with_http_info(app_id, in_app_message_id, update_in_app_message_request)
+
+```ruby
+begin
+  # Update in-app message
+  data, status_code, headers = api_instance.update_in_app_message_with_http_info(app_id, in_app_message_id, update_in_app_message_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InAppMessageIdResponse>
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->update_in_app_message_with_http_info: #{e}"
+  puts "Status Code: #{e.code}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id** | **String** | Your OneSignal App ID in UUID v4 format. |  |
+| **in_app_message_id** | **String** | UUID of the in-app message to update. |  |
+| **update_in_app_message_request** | [**UpdateInAppMessageRequest**](UpdateInAppMessageRequest.md) |  |  |
+
+### Return type
+
+[**InAppMessageIdResponse**](InAppMessageIdResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
 
 ### HTTP request headers
 
@@ -4548,6 +4871,258 @@ end
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## view_in_app_message
+
+> <InAppMessageDetailResponse> view_in_app_message(app_id, in_app_message_id)
+
+View in-app message
+
+Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+
+### Examples
+
+```ruby
+require 'onesignal'
+# setup authorization
+OneSignal.configure do |config|
+  # Configure Bearer authorization: rest_api_key
+  config.rest_api_key = 'YOUR_REST_API_KEY'
+
+end
+
+api_instance = OneSignal::DefaultApi.new
+app_id = 'YOUR_APP_ID' # String | Your OneSignal App ID in UUID v4 format.
+in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID' # String | UUID of the in-app message to retrieve.
+
+begin
+  # View in-app message
+  result = api_instance.view_in_app_message(app_id, in_app_message_id)
+  p result
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->view_in_app_message: #{e}"
+  puts "Status Code: #{e.code}"
+  # `e.error_messages` flattens any error-envelope shape to an Array<String>;
+  # the raw body remains on `e.response_body`.
+  puts "Error Messages: #{e.error_messages}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+#### Using the view_in_app_message_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InAppMessageDetailResponse>, Integer, Hash)> view_in_app_message_with_http_info(app_id, in_app_message_id)
+
+```ruby
+begin
+  # View in-app message
+  data, status_code, headers = api_instance.view_in_app_message_with_http_info(app_id, in_app_message_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InAppMessageDetailResponse>
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->view_in_app_message_with_http_info: #{e}"
+  puts "Status Code: #{e.code}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id** | **String** | Your OneSignal App ID in UUID v4 format. |  |
+| **in_app_message_id** | **String** | UUID of the in-app message to retrieve. |  |
+
+### Return type
+
+[**InAppMessageDetailResponse**](InAppMessageDetailResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## view_in_app_message_stats
+
+> <InAppMessageStatsResponse> view_in_app_message_stats(app_id, in_app_message_id, opts)
+
+View in-app message stats
+
+Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.
+
+### Examples
+
+```ruby
+require 'onesignal'
+# setup authorization
+OneSignal.configure do |config|
+  # Configure Bearer authorization: rest_api_key
+  config.rest_api_key = 'YOUR_REST_API_KEY'
+
+end
+
+api_instance = OneSignal::DefaultApi.new
+app_id = 'YOUR_APP_ID' # String | Your OneSignal App ID in UUID v4 format.
+in_app_message_id = 'YOUR_IN_APP_MESSAGE_ID' # String | UUID of the in-app message to retrieve stats for.
+opts = {
+  group_by: ['page_name'], # Array<String> | Dimensions each row is grouped by: `page_name`, `element_name`, or both, comma-separated. Omit for a single row of totals for the whole in-app message.
+  click_type: 'all', # String | Which clicks the `clicks` field counts. `all` counts every click. `first` counts only the first click a user makes on the in-app message. Later clicks on any element are not counted.
+  page_names: ['YOUR_INNER'], # Array<String> | Only include these pages, comma-separated. Requires `page_name` in `group_by`.
+  element_names: ['YOUR_INNER'], # Array<String> | Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the `data-onesignal-unique-label` values. Requires `element_name` in `group_by`.
+  show_deleted_pages: true, # Boolean | Include pages that have been removed from the in-app message. No effect without `group_by`.
+  show_deleted_elements: true # Boolean | Include clickable elements that have been removed from the in-app message. No effect without `group_by`.
+}
+
+begin
+  # View in-app message stats
+  result = api_instance.view_in_app_message_stats(app_id, in_app_message_id, opts)
+  p result
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->view_in_app_message_stats: #{e}"
+  puts "Status Code: #{e.code}"
+  # `e.error_messages` flattens any error-envelope shape to an Array<String>;
+  # the raw body remains on `e.response_body`.
+  puts "Error Messages: #{e.error_messages}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+#### Using the view_in_app_message_stats_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InAppMessageStatsResponse>, Integer, Hash)> view_in_app_message_stats_with_http_info(app_id, in_app_message_id, opts)
+
+```ruby
+begin
+  # View in-app message stats
+  data, status_code, headers = api_instance.view_in_app_message_stats_with_http_info(app_id, in_app_message_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InAppMessageStatsResponse>
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->view_in_app_message_stats_with_http_info: #{e}"
+  puts "Status Code: #{e.code}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id** | **String** | Your OneSignal App ID in UUID v4 format. |  |
+| **in_app_message_id** | **String** | UUID of the in-app message to retrieve stats for. |  |
+| **group_by** | [**Array&lt;String&gt;**](String.md) | Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. | [optional] |
+| **click_type** | **String** | Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. | [optional][default to &#39;all&#39;] |
+| **page_names** | [**Array&lt;String&gt;**](String.md) | Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. | [optional] |
+| **element_names** | [**Array&lt;String&gt;**](String.md) | Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. | [optional] |
+| **show_deleted_pages** | **Boolean** | Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional][default to false] |
+| **show_deleted_elements** | **Boolean** | Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional][default to false] |
+
+### Return type
+
+[**InAppMessageStatsResponse**](InAppMessageStatsResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## view_in_app_messages
+
+> <InAppMessageListResponse> view_in_app_messages(app_id, opts)
+
+View in-app messages
+
+Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+
+### Examples
+
+```ruby
+require 'onesignal'
+# setup authorization
+OneSignal.configure do |config|
+  # Configure Bearer authorization: rest_api_key
+  config.rest_api_key = 'YOUR_REST_API_KEY'
+
+end
+
+api_instance = OneSignal::DefaultApi.new
+app_id = 'YOUR_APP_ID' # String | Your OneSignal App ID in UUID v4 format.
+opts = {
+  limit: 20, # Integer | In-app messages per page, up to `20`. A larger value returns `20`. A value below `1` also returns `20`.
+  offset: 0 # Integer | Number of in-app messages to skip.
+}
+
+begin
+  # View in-app messages
+  result = api_instance.view_in_app_messages(app_id, opts)
+  p result
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->view_in_app_messages: #{e}"
+  puts "Status Code: #{e.code}"
+  # `e.error_messages` flattens any error-envelope shape to an Array<String>;
+  # the raw body remains on `e.response_body`.
+  puts "Error Messages: #{e.error_messages}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+#### Using the view_in_app_messages_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InAppMessageListResponse>, Integer, Hash)> view_in_app_messages_with_http_info(app_id, opts)
+
+```ruby
+begin
+  # View in-app messages
+  data, status_code, headers = api_instance.view_in_app_messages_with_http_info(app_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InAppMessageListResponse>
+rescue OneSignal::ApiError => e
+  puts "Error when calling DefaultApi->view_in_app_messages_with_http_info: #{e}"
+  puts "Status Code: #{e.code}"
+  puts "Response Body: #{e.response_body}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id** | **String** | Your OneSignal App ID in UUID v4 format. |  |
+| **limit** | **Integer** | In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. | [optional][default to 20] |
+| **offset** | **Integer** | Number of in-app messages to skip. | [optional][default to 0] |
+
+### Return type
+
+[**InAppMessageListResponse**](InAppMessageListResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-ruby-api#configuration)
 
 ### HTTP request headers
 

@@ -123,6 +123,19 @@ describe 'DefaultApi' do
     end
   end
 
+  # unit tests for create_in_app_message
+  # Create in-app message
+  # Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+  # @param app_id Your OneSignal App ID in UUID v4 format.
+  # @param create_in_app_message_request 
+  # @param [Hash] opts the optional parameters
+  # @return [InAppMessageIdResponse]
+  describe 'create_in_app_message test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
   # unit tests for create_journey
   # Create journey
   # The Journeys API is in beta. Endpoints and response fields can still change. Create a new journey with an audience and a node graph. Journeys are always created in the draft state. The authenticated App API key must have permission to create journeys.
@@ -221,6 +234,19 @@ describe 'DefaultApi' do
   # @param [Hash] opts the optional parameters
   # @return [Object]
   describe 'delete_api_key test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
+  # unit tests for delete_in_app_message
+  # Delete in-app message
+  # Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+  # @param app_id Your OneSignal App ID in UUID v4 format.
+  # @param in_app_message_id UUID of the in-app message to delete.
+  # @param [Hash] opts the optional parameters
+  # @return [InAppMessageDeleteResponse]
+  describe 'delete_in_app_message test' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
     end
@@ -569,6 +595,20 @@ describe 'DefaultApi' do
     end
   end
 
+  # unit tests for pause_or_resume_in_app_message
+  # Pause or resume in-app message
+  # Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+  # @param app_id Your OneSignal App ID in UUID v4 format.
+  # @param in_app_message_id UUID of the in-app message to pause or resume.
+  # @param set_in_app_message_enabled_request 
+  # @param [Hash] opts the optional parameters
+  # @return [InAppMessageStatusResponse]
+  describe 'pause_or_resume_in_app_message test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
   # unit tests for rotate_api_key
   # Rotate API key
   # Rotate a Rich Authentication Token (App API Key) for a OneSignal app. Rotating a key revokes the current token and generates a new one under the same configuration—ideal when a token is lost or compromised but you don’t want to recreate and reconfigure it from scratch.
@@ -645,6 +685,20 @@ describe 'DefaultApi' do
   # @param [Hash] opts the optional parameters
   # @return [App]
   describe 'update_app test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
+  # unit tests for update_in_app_message
+  # Update in-app message
+  # Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+  # @param app_id Your OneSignal App ID in UUID v4 format.
+  # @param in_app_message_id UUID of the in-app message to update.
+  # @param update_in_app_message_request 
+  # @param [Hash] opts the optional parameters
+  # @return [InAppMessageIdResponse]
+  describe 'update_in_app_message test' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
     end
@@ -770,6 +824,52 @@ describe 'DefaultApi' do
   # @param [Hash] opts the optional parameters
   # @return [ApiKeyTokensListResponse]
   describe 'view_api_keys test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
+  # unit tests for view_in_app_message
+  # View in-app message
+  # Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+  # @param app_id Your OneSignal App ID in UUID v4 format.
+  # @param in_app_message_id UUID of the in-app message to retrieve.
+  # @param [Hash] opts the optional parameters
+  # @return [InAppMessageDetailResponse]
+  describe 'view_in_app_message test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
+  # unit tests for view_in_app_message_stats
+  # View in-app message stats
+  # Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+  # @param app_id Your OneSignal App ID in UUID v4 format.
+  # @param in_app_message_id UUID of the in-app message to retrieve stats for.
+  # @param [Hash] opts the optional parameters
+  # @option opts [Array<String>] :group_by Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message.
+  # @option opts [String] :click_type Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted.
+  # @option opts [Array<String>] :page_names Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;.
+  # @option opts [Array<String>] :element_names Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;.
+  # @option opts [Boolean] :show_deleted_pages Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;.
+  # @option opts [Boolean] :show_deleted_elements Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;.
+  # @return [InAppMessageStatsResponse]
+  describe 'view_in_app_message_stats test' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
+  # unit tests for view_in_app_messages
+  # View in-app messages
+  # Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+  # @param app_id Your OneSignal App ID in UUID v4 format.
+  # @param [Hash] opts the optional parameters
+  # @option opts [Integer] :limit In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;.
+  # @option opts [Integer] :offset Number of in-app messages to skip.
+  # @return [InAppMessageListResponse]
+  describe 'view_in_app_messages test' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
     end

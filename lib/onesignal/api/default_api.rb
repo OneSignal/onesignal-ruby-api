@@ -547,6 +547,80 @@ module OneSignal
       return data, status_code, headers
     end
 
+    # Create in-app message
+    # Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param create_in_app_message_request [CreateInAppMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [InAppMessageIdResponse]
+    def create_in_app_message(app_id, create_in_app_message_request, opts = {})
+      data, _status_code, _headers = create_in_app_message_with_http_info(app_id, create_in_app_message_request, opts)
+      data
+    end
+
+    # Create in-app message
+    # Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param create_in_app_message_request [CreateInAppMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(InAppMessageIdResponse, Integer, Hash)>] InAppMessageIdResponse data, response status code and response headers
+    def create_in_app_message_with_http_info(app_id, create_in_app_message_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.create_in_app_message ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling DefaultApi.create_in_app_message"
+      end
+      # verify the required parameter 'create_in_app_message_request' is set
+      if @api_client.config.client_side_validation && create_in_app_message_request.nil?
+        fail ArgumentError, "Missing the required parameter 'create_in_app_message_request' when calling DefaultApi.create_in_app_message"
+      end
+      # resource path
+      local_var_path = '/apps/{app_id}/in_app_messages'.sub('{' + 'app_id' + '}', CGI.escape(app_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(create_in_app_message_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'InAppMessageIdResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['rest_api_key']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.create_in_app_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#create_in_app_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create journey
     # The Journeys API is in beta. Endpoints and response fields can still change. Create a new journey with an audience and a node graph. Journeys are always created in the draft state. The authenticated App API key must have permission to create journeys.
     # @param app_id [String] Your OneSignal App ID in UUID v4 format.
@@ -1127,6 +1201,75 @@ module OneSignal
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DefaultApi#delete_api_key\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete in-app message
+    # Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to delete.
+    # @param [Hash] opts the optional parameters
+    # @return [InAppMessageDeleteResponse]
+    def delete_in_app_message(app_id, in_app_message_id, opts = {})
+      data, _status_code, _headers = delete_in_app_message_with_http_info(app_id, in_app_message_id, opts)
+      data
+    end
+
+    # Delete in-app message
+    # Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to delete.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(InAppMessageDeleteResponse, Integer, Hash)>] InAppMessageDeleteResponse data, response status code and response headers
+    def delete_in_app_message_with_http_info(app_id, in_app_message_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.delete_in_app_message ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling DefaultApi.delete_in_app_message"
+      end
+      # verify the required parameter 'in_app_message_id' is set
+      if @api_client.config.client_side_validation && in_app_message_id.nil?
+        fail ArgumentError, "Missing the required parameter 'in_app_message_id' when calling DefaultApi.delete_in_app_message"
+      end
+      # resource path
+      local_var_path = '/apps/{app_id}/in_app_messages/{in_app_message_id}'.sub('{' + 'app_id' + '}', CGI.escape(app_id.to_s)).sub('{' + 'in_app_message_id' + '}', CGI.escape(in_app_message_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'InAppMessageDeleteResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['rest_api_key']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.delete_in_app_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#delete_in_app_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -2982,6 +3125,86 @@ module OneSignal
       return data, status_code, headers
     end
 
+    # Pause or resume in-app message
+    # Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to pause or resume.
+    # @param set_in_app_message_enabled_request [SetInAppMessageEnabledRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [InAppMessageStatusResponse]
+    def pause_or_resume_in_app_message(app_id, in_app_message_id, set_in_app_message_enabled_request, opts = {})
+      data, _status_code, _headers = pause_or_resume_in_app_message_with_http_info(app_id, in_app_message_id, set_in_app_message_enabled_request, opts)
+      data
+    end
+
+    # Pause or resume in-app message
+    # Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to pause or resume.
+    # @param set_in_app_message_enabled_request [SetInAppMessageEnabledRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(InAppMessageStatusResponse, Integer, Hash)>] InAppMessageStatusResponse data, response status code and response headers
+    def pause_or_resume_in_app_message_with_http_info(app_id, in_app_message_id, set_in_app_message_enabled_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.pause_or_resume_in_app_message ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling DefaultApi.pause_or_resume_in_app_message"
+      end
+      # verify the required parameter 'in_app_message_id' is set
+      if @api_client.config.client_side_validation && in_app_message_id.nil?
+        fail ArgumentError, "Missing the required parameter 'in_app_message_id' when calling DefaultApi.pause_or_resume_in_app_message"
+      end
+      # verify the required parameter 'set_in_app_message_enabled_request' is set
+      if @api_client.config.client_side_validation && set_in_app_message_enabled_request.nil?
+        fail ArgumentError, "Missing the required parameter 'set_in_app_message_enabled_request' when calling DefaultApi.pause_or_resume_in_app_message"
+      end
+      # resource path
+      local_var_path = '/apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled'.sub('{' + 'app_id' + '}', CGI.escape(app_id.to_s)).sub('{' + 'in_app_message_id' + '}', CGI.escape(in_app_message_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(set_in_app_message_enabled_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'InAppMessageStatusResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['rest_api_key']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.pause_or_resume_in_app_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#pause_or_resume_in_app_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Rotate API key
     # Rotate a Rich Authentication Token (App API Key) for a OneSignal app. Rotating a key revokes the current token and generates a new one under the same configuration—ideal when a token is lost or compromised but you don’t want to recreate and reconfigure it from scratch.
     # @param app_id [String] 
@@ -3435,6 +3658,86 @@ module OneSignal
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DefaultApi#update_app\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update in-app message
+    # Replace a custom HTML in-app message's definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to update.
+    # @param update_in_app_message_request [UpdateInAppMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [InAppMessageIdResponse]
+    def update_in_app_message(app_id, in_app_message_id, update_in_app_message_request, opts = {})
+      data, _status_code, _headers = update_in_app_message_with_http_info(app_id, in_app_message_id, update_in_app_message_request, opts)
+      data
+    end
+
+    # Update in-app message
+    # Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to update.
+    # @param update_in_app_message_request [UpdateInAppMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(InAppMessageIdResponse, Integer, Hash)>] InAppMessageIdResponse data, response status code and response headers
+    def update_in_app_message_with_http_info(app_id, in_app_message_id, update_in_app_message_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.update_in_app_message ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling DefaultApi.update_in_app_message"
+      end
+      # verify the required parameter 'in_app_message_id' is set
+      if @api_client.config.client_side_validation && in_app_message_id.nil?
+        fail ArgumentError, "Missing the required parameter 'in_app_message_id' when calling DefaultApi.update_in_app_message"
+      end
+      # verify the required parameter 'update_in_app_message_request' is set
+      if @api_client.config.client_side_validation && update_in_app_message_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_in_app_message_request' when calling DefaultApi.update_in_app_message"
+      end
+      # resource path
+      local_var_path = '/apps/{app_id}/in_app_messages/{in_app_message_id}'.sub('{' + 'app_id' + '}', CGI.escape(app_id.to_s)).sub('{' + 'in_app_message_id' + '}', CGI.escape(in_app_message_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_in_app_message_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'InAppMessageIdResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['rest_api_key']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.update_in_app_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#update_in_app_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4149,6 +4452,243 @@ module OneSignal
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DefaultApi#view_api_keys\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # View in-app message
+    # Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to retrieve.
+    # @param [Hash] opts the optional parameters
+    # @return [InAppMessageDetailResponse]
+    def view_in_app_message(app_id, in_app_message_id, opts = {})
+      data, _status_code, _headers = view_in_app_message_with_http_info(app_id, in_app_message_id, opts)
+      data
+    end
+
+    # View in-app message
+    # Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to retrieve.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(InAppMessageDetailResponse, Integer, Hash)>] InAppMessageDetailResponse data, response status code and response headers
+    def view_in_app_message_with_http_info(app_id, in_app_message_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.view_in_app_message ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling DefaultApi.view_in_app_message"
+      end
+      # verify the required parameter 'in_app_message_id' is set
+      if @api_client.config.client_side_validation && in_app_message_id.nil?
+        fail ArgumentError, "Missing the required parameter 'in_app_message_id' when calling DefaultApi.view_in_app_message"
+      end
+      # resource path
+      local_var_path = '/apps/{app_id}/in_app_messages/{in_app_message_id}'.sub('{' + 'app_id' + '}', CGI.escape(app_id.to_s)).sub('{' + 'in_app_message_id' + '}', CGI.escape(in_app_message_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'InAppMessageDetailResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['rest_api_key']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.view_in_app_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#view_in_app_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # View in-app message stats
+    # Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to retrieve stats for.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Array<String>] :group_by Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message.
+    # @option opts [String] :click_type Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (default to 'all')
+    # @option opts [Array<String>] :page_names Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;.
+    # @option opts [Array<String>] :element_names Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;.
+    # @option opts [Boolean] :show_deleted_pages Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (default to false)
+    # @option opts [Boolean] :show_deleted_elements Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (default to false)
+    # @return [InAppMessageStatsResponse]
+    def view_in_app_message_stats(app_id, in_app_message_id, opts = {})
+      data, _status_code, _headers = view_in_app_message_stats_with_http_info(app_id, in_app_message_id, opts)
+      data
+    end
+
+    # View in-app message stats
+    # Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param in_app_message_id [String] UUID of the in-app message to retrieve stats for.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Array<String>] :group_by Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message.
+    # @option opts [String] :click_type Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (default to 'all')
+    # @option opts [Array<String>] :page_names Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;.
+    # @option opts [Array<String>] :element_names Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;.
+    # @option opts [Boolean] :show_deleted_pages Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (default to false)
+    # @option opts [Boolean] :show_deleted_elements Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (default to false)
+    # @return [Array<(InAppMessageStatsResponse, Integer, Hash)>] InAppMessageStatsResponse data, response status code and response headers
+    def view_in_app_message_stats_with_http_info(app_id, in_app_message_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.view_in_app_message_stats ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling DefaultApi.view_in_app_message_stats"
+      end
+      # verify the required parameter 'in_app_message_id' is set
+      if @api_client.config.client_side_validation && in_app_message_id.nil?
+        fail ArgumentError, "Missing the required parameter 'in_app_message_id' when calling DefaultApi.view_in_app_message_stats"
+      end
+      allowable_values = ["page_name", "element_name"]
+      if @api_client.config.client_side_validation && opts[:'group_by'] && !opts[:'group_by'].all? { |item| allowable_values.include?(item) }
+        fail ArgumentError, "invalid value for \"group_by\", must include one of #{allowable_values}"
+      end
+      allowable_values = ["all", "first"]
+      if @api_client.config.client_side_validation && opts[:'click_type'] && !allowable_values.include?(opts[:'click_type'])
+        fail ArgumentError, "invalid value for \"click_type\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/apps/{app_id}/in_app_messages/{in_app_message_id}/stats'.sub('{' + 'app_id' + '}', CGI.escape(app_id.to_s)).sub('{' + 'in_app_message_id' + '}', CGI.escape(in_app_message_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'group_by'] = @api_client.build_collection_param(opts[:'group_by'], :csv) if !opts[:'group_by'].nil?
+      query_params[:'click_type'] = opts[:'click_type'] if !opts[:'click_type'].nil?
+      query_params[:'page_names'] = @api_client.build_collection_param(opts[:'page_names'], :csv) if !opts[:'page_names'].nil?
+      query_params[:'element_names'] = @api_client.build_collection_param(opts[:'element_names'], :csv) if !opts[:'element_names'].nil?
+      query_params[:'show_deleted_pages'] = opts[:'show_deleted_pages'] if !opts[:'show_deleted_pages'].nil?
+      query_params[:'show_deleted_elements'] = opts[:'show_deleted_elements'] if !opts[:'show_deleted_elements'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'InAppMessageStatsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['rest_api_key']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.view_in_app_message_stats",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#view_in_app_message_stats\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # View in-app messages
+    # Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (default to 20)
+    # @option opts [Integer] :offset Number of in-app messages to skip. (default to 0)
+    # @return [InAppMessageListResponse]
+    def view_in_app_messages(app_id, opts = {})
+      data, _status_code, _headers = view_in_app_messages_with_http_info(app_id, opts)
+      data
+    end
+
+    # View in-app messages
+    # Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+    # @param app_id [String] Your OneSignal App ID in UUID v4 format.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (default to 20)
+    # @option opts [Integer] :offset Number of in-app messages to skip. (default to 0)
+    # @return [Array<(InAppMessageListResponse, Integer, Hash)>] InAppMessageListResponse data, response status code and response headers
+    def view_in_app_messages_with_http_info(app_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.view_in_app_messages ...'
+      end
+      # verify the required parameter 'app_id' is set
+      if @api_client.config.client_side_validation && app_id.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id' when calling DefaultApi.view_in_app_messages"
+      end
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"offset"]" when calling DefaultApi.view_in_app_messages, must be greater than or equal to 0.'
+      end
+
+      # resource path
+      local_var_path = '/apps/{app_id}/in_app_messages'.sub('{' + 'app_id' + '}', CGI.escape(app_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'InAppMessageListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['rest_api_key']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.view_in_app_messages",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#view_in_app_messages\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
