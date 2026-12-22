@@ -26,8 +26,11 @@ module OneSignal
     # The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.
     attr_accessor :segment_id
 
-    # Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+    # Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters.
     attr_accessor :include_unsubscribed
+
+    # Filters that choose which Subscriptions of the segment's users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app.
+    attr_accessor :subscription_filters
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -36,7 +39,8 @@ module OneSignal
         :'last_active_since' => :'last_active_since',
         :'segment_name' => :'segment_name',
         :'segment_id' => :'segment_id',
-        :'include_unsubscribed' => :'include_unsubscribed'
+        :'include_unsubscribed' => :'include_unsubscribed',
+        :'subscription_filters' => :'subscription_filters'
       }
     end
 
@@ -52,14 +56,15 @@ module OneSignal
         :'last_active_since' => :'String',
         :'segment_name' => :'String',
         :'segment_id' => :'String',
-        :'include_unsubscribed' => :'Boolean'
+        :'include_unsubscribed' => :'Boolean',
+        :'subscription_filters' => :'Array<ExportSubscriptionsFilter>'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'include_unsubscribed'
+        :'include_unsubscribed',
       ])
     end
 
@@ -99,6 +104,12 @@ module OneSignal
       if attributes.key?(:'include_unsubscribed')
         self.include_unsubscribed = attributes[:'include_unsubscribed']
       end
+
+      if attributes.key?(:'subscription_filters')
+        if (value = attributes[:'subscription_filters']).is_a?(Array)
+          self.subscription_filters = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -123,7 +134,8 @@ module OneSignal
           last_active_since == o.last_active_since &&
           segment_name == o.segment_name &&
           segment_id == o.segment_id &&
-          include_unsubscribed == o.include_unsubscribed
+          include_unsubscribed == o.include_unsubscribed &&
+          subscription_filters == o.subscription_filters
     end
 
     # @see the `==` method
@@ -135,7 +147,7 @@ module OneSignal
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [extra_fields, last_active_since, segment_name, segment_id, include_unsubscribed].hash
+      [extra_fields, last_active_since, segment_name, segment_id, include_unsubscribed, subscription_filters].hash
     end
 
     # Builds the object from hash
