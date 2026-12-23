@@ -8,7 +8,8 @@
 | **last_active_since** | **String** | Export all devices with a last_active timestamp greater than this time.  Unixtime in seconds. | [optional] |
 | **segment_name** | **String** | The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id. | [optional] |
 | **segment_id** | **String** | The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app. | [optional] |
-| **include_unsubscribed** | **Boolean** | Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. | [optional] |
+| **include_unsubscribed** | **Boolean** | Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters. | [optional] |
+| **subscription_filters** | [**Array&lt;ExportSubscriptionsFilter&gt;**](ExportSubscriptionsFilter.md) | Filters that choose which Subscriptions of the segment&#39;s users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app. | [optional] |
 
 ## Example
 
@@ -20,7 +21,8 @@ instance = OneSignal::ExportSubscriptionsRequestBody.new(
   last_active_since: nil,
   segment_name: nil,
   segment_id: nil,
-  include_unsubscribed: nil
+  include_unsubscribed: nil,
+  subscription_filters: nil
 )
 ```
 

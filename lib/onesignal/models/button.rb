@@ -20,12 +20,16 @@ module OneSignal
 
     attr_accessor :icon
 
+    # iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.
+    attr_accessor :icon_type
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'id' => :'id',
         :'text' => :'text',
-        :'icon' => :'icon'
+        :'icon' => :'icon',
+        :'icon_type' => :'icon_type'
       }
     end
 
@@ -39,7 +43,8 @@ module OneSignal
       {
         :'id' => :'String',
         :'text' => :'String',
-        :'icon' => :'String'
+        :'icon' => :'String',
+        :'icon_type' => :'String'
       }
     end
 
@@ -75,6 +80,10 @@ module OneSignal
       if attributes.key?(:'icon')
         self.icon = attributes[:'icon']
       end
+
+      if attributes.key?(:'icon_type')
+        self.icon_type = attributes[:'icon_type']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -102,7 +111,8 @@ module OneSignal
       self.class == o.class &&
           id == o.id &&
           text == o.text &&
-          icon == o.icon
+          icon == o.icon &&
+          icon_type == o.icon_type
     end
 
     # @see the `==` method
@@ -114,7 +124,7 @@ module OneSignal
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, text, icon].hash
+      [id, text, icon, icon_type].hash
     end
 
     # Builds the object from hash
